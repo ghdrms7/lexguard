@@ -1,0 +1,24 @@
+# push·PR마다 린트와 테스트를 돌린다. 외부 API는 mock이므로 LAW_OC 같은 비밀값은 필요 없다.
+# 의미 검색(semantic) 의존성은 무거워 설치하지 않으며, 해당 테스트는 importorskip으로 건너뛴다.
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: uv sync --frozen
+      - run: uv run ruff check .
+      - run: uv run pytest -q

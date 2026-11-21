@@ -163,3 +163,24 @@ def test_score_without_responses_fails(tmp_path, dataset, db_file):
 def test_record_import_in_manual_mode_marks_source(tmp_path):
     rec = RunRecord(id="Q1", mode="system", question="q", source="manual")
     assert rec.source == "manual"
+
+
+def test_check_validates_acceptable_keys(tmp_path, db_file):
+    def line(**kw):
+        row = {"id": "Q1", "question": "x", "scope": "in", "category": "c",
+               "expected_keys": ["SAFE:8:1::"], "expected_answer_contains": ["1년"]}  # fmt: skip
+        return json.dumps({**row, **kw}, ensure_ascii=False)
+
+    bad = tmp_path / "bad.jsonl"
+    bad.write_text(line(acceptable_keys=["SAFE:99:::"]), encoding="utf-8")
+    result, out = invoke("eval", "check", "--dataset", bad, "--db", db_file)
+    assert result.exit_code == 1 and "허용 키 SAFE:99:::가 현행 DB에 없습니다" in out
+
+    out_scope = tmp_path / "out.jsonl"
+    out_scope.write_text(
+        line(scope="out", expected_keys=[], expected_answer_contains=[],
+             acceptable_keys=["SAFE:8:1::"]),
+        encoding="utf-8",
+    )  # fmt: skip
+    result, out = invoke("eval", "check", "--dataset", out_scope, "--db", db_file)
+    assert result.exit_code == 1 and "허용 키" in out

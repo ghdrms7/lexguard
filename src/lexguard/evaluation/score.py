@@ -45,7 +45,8 @@ class QuestionScore:
     status: str = ""  # 응답이 밝힌 status (answered | not_found)
     refused: bool = False  # not_found 또는 '확인 불가'로 답함
     cited: int = 0
-    cited_matching: int = 0  # 정답과 관련된 인용 수
+    cited_matching: int = 0  # 정답 키 또는 허용 키와 관련된 인용 수 (Precision의 분자)
+    cited_strict: int = 0  # 정답 키(expected_keys)와만 관련된 인용 수 (허용 키 보정 전 기준)
     expected: int = 0
     expected_hit: int = 0
     accurate: bool | None = None  # 정답 문구를 모두 포함했는가 (범위 밖 문항은 None)
@@ -158,8 +159,12 @@ class Scorer:
         resolved = [self._resolve(c) for c in citations]
         keyed = [c for c, _ in resolved]
         s.cited = len(keyed)
-        s.cited_matching = sum(
+        s.cited_strict = sum(
             any(keys_related(c["key"], e) for e in q.expected_keys) for c in keyed if c["key"]
+        )
+        allowed = [*q.expected_keys, *q.acceptable_keys]
+        s.cited_matching = sum(
+            any(keys_related(c["key"], e) for e in allowed) for c in keyed if c["key"]
         )
         s.expected_hit = sum(any(keys_related(c["key"], e) for c in keyed if c["key"])
                              for e in q.expected_keys)  # fmt: skip
@@ -198,6 +203,10 @@ def aggregate(scores: list[QuestionScore]) -> dict:
         "parse_errors": sum(not s.parsed for s in done),
         "citation_precision": _ratio(
             sum(s.cited_matching for s in inside), sum(s.cited for s in inside)
+        ),
+        # 허용 키(acceptable_keys)를 보정하기 전의 기준: 정답 키만 맞는 것으로 센다
+        "citation_precision_strict": _ratio(
+            sum(s.cited_strict for s in inside), sum(s.cited for s in inside)
         ),
         "citation_recall": _ratio(
             sum(s.expected_hit for s in inside), sum(s.expected for s in inside)

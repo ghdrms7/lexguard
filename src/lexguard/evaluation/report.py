@@ -5,7 +5,8 @@ from lexguard.evaluation.score import QuestionScore
 
 LABELS = {"system": "LexGuard (MCP 연결)", "baseline": "Baseline (도구 없음)"}
 METRICS = [
-    ("citation_precision", "Citation Precision"),
+    ("citation_precision", "Citation Precision (정답 키+허용 키)"),
+    ("citation_precision_strict", "└ 정답 키만 기준 (허용 키 보정 전)"),
     ("citation_recall", "Citation Recall"),
     ("answer_accuracy", "Answer Accuracy (정답 문구 전부 포함)"),
     ("answer_coverage", "Answer Coverage (정답 문구 포함률)"),

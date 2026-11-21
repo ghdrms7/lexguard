@@ -228,3 +228,19 @@ def test_aggregate_handles_empty_denominators():
     m = aggregate([])
     assert m["citation_precision"] is None
     assert m["not_found_appropriateness"] is None
+
+
+def test_acceptable_keys_raise_precision_but_not_recall(scorer):
+    """허용 키로 인용한 조문은 Precision에서 일치로 보되, 정답 수(Recall)는 늘리지 않는다."""
+    answer = good_answer()
+    answer["citations"].append(
+        {"key": "SAFE:5:2::", "law_name": SAFE_NAME, "article": "제5조 제2항", "quote": "접근 권한"}
+    )
+    strict = scorer.score(question(), record(answer))
+    allowed = scorer.score(question(acceptable_keys=["SAFE:5:2::"]), record(answer))
+    assert (strict.cited, strict.cited_matching, strict.cited_strict) == (2, 1, 1)
+    assert (allowed.cited, allowed.cited_matching, allowed.cited_strict) == (2, 2, 1)
+    assert allowed.expected == strict.expected == 1 and allowed.expected_hit == 1
+    m = aggregate([allowed])
+    assert m["citation_precision"] == 1.0 and m["citation_precision_strict"] == 0.5
+    assert m["citation_recall"] == 1.0

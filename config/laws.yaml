@@ -1,0 +1,49 @@
+laws:
+  - name: 개인정보 보호법
+    code: PIPA         # 조문 키 접두어 (예: PIPA:29:1:2:)
+    kind: law          # law | admrul
+    phase: 1
+  - name: 개인정보 보호법 시행령
+    code: PIPA-DEC
+    kind: law
+    phase: 1
+  - name: 개인정보의 안전성 확보조치 기준
+    code: SAFE
+    kind: admrul
+    phase: 1
+  - name: 전자금융거래법
+    code: EFTA
+    kind: law
+    phase: 2
+  - name: 전자금융거래법 시행령
+    code: EFTA-DEC
+    kind: law
+    phase: 2
+  - name: 전자금융감독규정
+    code: EFSR
+    kind: admrul
+    phase: 2
+  - name: 신용정보의 이용 및 보호에 관한 법률
+    code: CREDIT
+    kind: law
+    phase: 2
+  - name: 신용정보의 이용 및 보호에 관한 법률 시행령
+    code: CREDIT-DEC
+    kind: law
+    phase: 2
+  - name: 정보통신망 이용촉진 및 정보보호 등에 관한 법률
+    code: ICNA
+    kind: law
+    phase: 3
+  - name: 정보통신망 이용촉진 및 정보보호 등에 관한 법률 시행령
+    code: ICNA-DEC
+    kind: law
+    phase: 3
+  - name: 위치정보의 보호 및 이용 등에 관한 법률
+    code: LIPA
+    kind: law
+    phase: 3
+  - name: 위치정보의 보호 및 이용 등에 관한 법률 시행령
+    code: LIPA-DEC
+    kind: law
+    phase: 3

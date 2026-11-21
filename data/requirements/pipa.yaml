@@ -1,0 +1,129 @@
+# 개인정보 보호법·시행령 요건
+# 요건 초안 (reviewed: false). 사람이 lexguard req sheet 로 원문과 대조한 뒤 lexguard req approve 로 확정한다.
+requirements:
+  - req_id: REQ-PIPA-029-01
+    source_keys: ["PIPA:29:::"]
+    source_effective_date: "2026-09-11"
+    title: "안전조치의무"
+    requirement_text: "개인정보처리자는 개인정보가 유출등이 되지 아니하도록 내부 관리계획 수립, 접속기록 보관 등 대통령령으로 정하는 바에 따라 안전성 확보에 필요한 기술적ㆍ관리적 및 물리적 조치를 하여야 한다."
+    check_point: "지침이 안전성 확보에 필요한 기술적ㆍ관리적ㆍ물리적 조치를 시행하도록 규정하는가(세부 기준은 안전성 확보조치 기준 요건으로 점검)."
+    category: "안전조치"
+    applies_to: "모든 개인정보처리자"
+    reviewed: true
+  - req_id: REQ-PIPA-021-01
+    source_keys: ["PIPA:21:1::"]
+    source_effective_date: "2026-09-11"
+    title: "불필요해진 개인정보의 지체 없는 파기"
+    requirement_text: "개인정보처리자는 보유기간의 경과, 개인정보의 처리 목적 달성, 가명정보의 처리 기간 경과 등 그 개인정보가 불필요하게 되었을 때에는 지체 없이 그 개인정보를 파기하여야 한다. 다만 다른 법령에 따라 보존하여야 하는 경우에는 그러하지 아니하다."
+    check_point: "지침에 보유기간 경과ㆍ목적 달성 시 지체 없이 파기한다는 규정과 다른 법령에 따른 보존 예외가 있는가."
+    category: "파기"
+    applies_to: "모든 개인정보처리자"
+    reviewed: true
+  - req_id: REQ-PIPA-021-02
+    source_keys: ["PIPA:21:2::", "PIPA:21:3::"]
+    source_effective_date: "2026-09-11"
+    title: "파기 시 복구 방지와 보존 시 분리 저장"
+    requirement_text: "개인정보를 파기할 때에는 복구 또는 재생되지 아니하도록 조치하여야 하며, 다른 법령에 따라 보존하는 경우에는 해당 개인정보를 다른 개인정보와 분리하여서 저장ㆍ관리하여야 한다."
+    check_point: "지침에 파기 시 복구ㆍ재생 불가 조치와 법령에 따른 보존 시 분리 저장ㆍ관리가 규정되어 있는가."
+    category: "파기"
+    applies_to: "모든 개인정보처리자"
+    reviewed: true
+  - req_id: REQ-DEC-016-01
+    source_keys: ["PIPA-DEC:16:1::"]
+    source_effective_date: "2026-09-11"
+    title: "개인정보 파기 방법"
+    requirement_text: "개인정보를 파기할 때 전자적 파일 형태인 경우에는 복원이 불가능한 방법으로 영구 삭제하고, 그 외 기록물, 인쇄물, 서면, 그 밖의 기록매체인 경우에는 파쇄 또는 소각하는 방법으로 하여야 한다."
+    check_point: "지침에 전자적 파일은 영구 삭제, 종이 등 기록물은 파쇄 또는 소각한다는 파기 방법이 규정되어 있는가."
+    category: "파기"
+    applies_to: "모든 개인정보처리자"
+    reviewed: true
+  - req_id: REQ-PIPA-026-01
+    source_keys: ["PIPA:26:1::", "PIPA-DEC:28:1::"]
+    source_effective_date: "2026-09-11"
+    title: "위탁 시 문서에 포함할 사항"
+    requirement_text: "개인정보 처리 업무를 위탁하는 경우에는 위탁업무 수행 목적 외 개인정보의 처리 금지, 기술적ㆍ관리적 보호조치, 위탁업무의 목적 및 범위, 재위탁 제한, 접근 제한 등 안전성 확보 조치, 관리 현황 점검 등 감독, 수탁자의 의무 위반 시 손해배상 등 책임에 관한 사항이 포함된 문서로 하여야 한다."
+    check_point: "지침 또는 위탁 계약서 양식에 위탁 목적 외 처리 금지, 보호조치, 업무 목적ㆍ범위, 재위탁 제한, 안전성 확보 조치, 감독, 손해배상 책임이 모두 포함되도록 규정되어 있는가."
+    category: "위탁"
+    applies_to: "모든 개인정보처리자"
+    reviewed: true
+  - req_id: REQ-PIPA-026-02
+    source_keys: ["PIPA:26:2::", "PIPA-DEC:28:2::"]
+    source_effective_date: "2026-09-11"
+    title: "위탁 업무와 수탁자의 공개"
+    requirement_text: "위탁자는 위탁하는 업무의 내용과 수탁자를 정보주체가 언제든지 쉽게 확인할 수 있도록 인터넷 홈페이지에 지속적으로 게재하는 등의 방법으로 공개하여야 한다."
+    check_point: "지침에 위탁 업무 내용과 수탁자를 홈페이지 등에 공개한다는 규정이 있는가."
+    category: "위탁"
+    applies_to: "모든 개인정보처리자"
+    reviewed: true
+  - req_id: REQ-PIPA-026-03
+    source_keys: ["PIPA:26:4::"]
+    source_effective_date: "2026-09-11"
+    title: "수탁자 교육과 감독"
+    requirement_text: "위탁자는 업무 위탁으로 인하여 정보주체의 개인정보가 유출등이 되지 아니하도록 수탁자를 교육하고, 처리 현황 점검 등 대통령령으로 정하는 바에 따라 수탁자가 개인정보를 안전하게 처리하는지를 감독하여야 한다."
+    check_point: "지침에 수탁자 교육과 처리 현황 점검 등 감독 절차가 규정되어 있는가."
+    category: "위탁"
+    applies_to: "모든 개인정보처리자"
+    reviewed: true
+  - req_id: REQ-PIPA-026-04
+    source_keys: ["PIPA:26:6::"]
+    source_effective_date: "2026-09-11"
+    title: "재위탁 시 위탁자의 동의"
+    requirement_text: "수탁자는 위탁받은 개인정보의 처리 업무를 제3자에게 다시 위탁하려는 경우에는 위탁자의 동의를 받아야 한다."
+    check_point: "지침 또는 위탁 계약에 수탁자의 재위탁 시 위탁자 동의 규정이 있는가."
+    category: "위탁"
+    applies_to: "모든 개인정보처리자"
+    reviewed: true
+  - req_id: REQ-PIPA-030-01
+    source_keys: ["PIPA:30:1::"]
+    source_effective_date: "2026-09-11"
+    title: "개인정보 처리방침의 포함 사항"
+    requirement_text: "개인정보처리자는 개인정보의 처리 목적, 처리 및 보유 기간, 제3자 제공, 파기절차 및 파기방법, 민감정보의 공개 가능성 및 비공개 선택 방법, 처리 위탁, 가명정보의 처리, 정보주체와 법정대리인의 권리ㆍ의무 및 행사방법, 개인정보 보호책임자의 성명 또는 부서 연락처, 자동 수집 장치의 설치ㆍ운영 및 거부, 그 밖에 대통령령으로 정한 사항이 포함된 개인정보 처리방침을 정하여야 한다(일부는 해당되는 경우에만)."
+    check_point: "지침 또는 처리방침에 처리 목적, 보유 기간, 파기절차ㆍ방법, 권리ㆍ의무와 행사방법, 보호책임자 연락처 등 필수 항목이 포함되도록 규정되어 있는가."
+    category: "처리방침"
+    applies_to: "모든 개인정보처리자"
+    reviewed: true
+  - req_id: REQ-PIPA-031-01
+    source_keys: ["PIPA:31:1::", "PIPA:31:2::"]
+    source_effective_date: "2026-09-11"
+    title: "개인정보 보호책임자의 지정"
+    requirement_text: "개인정보처리자는 개인정보의 처리 및 보호에 관한 업무를 총괄해서 담당할 개인정보 보호책임자를 지정하여야 한다. 다만 종업원 수, 매출액 등이 대통령령으로 정하는 기준에 해당하는 경우에는 지정하지 아니할 수 있고, 이 경우 사업주 또는 대표자가 보호책임자가 된다."
+    check_point: "지침에 개인정보 보호책임자(직책 또는 사업주ㆍ대표자)가 지정되어 있는가."
+    category: "보호책임자"
+    applies_to: "모든 개인정보처리자"
+    reviewed: true
+  - req_id: REQ-PIPA-031-02
+    source_keys: ["PIPA:31:4::"]
+    source_effective_date: "2026-09-11"
+    title: "개인정보 보호책임자의 업무"
+    requirement_text: "개인정보 보호책임자는 개인정보 보호 계획의 수립 및 시행, 전문 인력의 관리 및 예산의 확보, 사업주ㆍ대표자 및 이사회에 대한 보고, 처리 실태와 관행의 정기적인 조사 및 개선, 불만의 처리 및 피해 구제, 내부통제시스템의 구축, 보호 교육 계획의 수립 및 시행, 개인정보파일의 보호 및 관리ㆍ감독 등의 업무를 수행한다."
+    check_point: "지침에 보호책임자의 업무 범위(계획 수립, 실태 조사ㆍ개선, 불만 처리, 교육, 개인정보파일 관리ㆍ감독 등)가 규정되어 있는가."
+    category: "보호책임자"
+    applies_to: "모든 개인정보처리자"
+    reviewed: true
+  - req_id: REQ-PIPA-034-01
+    source_keys: ["PIPA:34:1::", "PIPA:34:3::"]
+    source_effective_date: "2026-09-11"
+    title: "유출등의 통지와 피해 최소화 대책"
+    requirement_text: "개인정보처리자는 개인정보가 유출등이 되었음을 알게 되었을 때에는 지체 없이 정보주체에게 유출등이 된 항목, 시점과 경위, 피해 최소화 방법, 대응조치 및 피해 구제절차, 신고 접수 담당부서 및 연락처 등을 알려야 하며, 회수ㆍ삭제 등 피해 확산 방지 조치를 포함한 대책을 마련하고 필요한 조치를 하여야 한다."
+    check_point: "지침에 유출 시 정보주체 통지 항목과 피해 확산 방지 대책(회수ㆍ삭제 등)이 규정되어 있는가."
+    category: "유출 대응"
+    applies_to: "모든 개인정보처리자"
+    reviewed: true
+  - req_id: REQ-DEC-039-01
+    source_keys: ["PIPA-DEC:39:1::"]
+    source_effective_date: "2026-09-11"
+    title: "유출등의 정보주체 통지 시한"
+    requirement_text: "개인정보처리자는 개인정보가 유출등이 되었음을 알게 되었을 때에는 서면등의 방법으로 72시간 이내에 정보주체에게 알려야 한다. 다만 긴급한 조치가 필요한 경우 또는 천재지변 등 부득이한 사유가 있는 경우에는 해당 사유가 해소된 후 즉시 알릴 수 있다."
+    check_point: "지침에 유출을 알게 된 때부터 72시간 이내에 정보주체에게 통지한다고 명시되어 있는가(예외 사유 포함)."
+    category: "유출 대응"
+    applies_to: "모든 개인정보처리자"
+    reviewed: true
+  - req_id: REQ-DEC-040-01
+    source_keys: ["PIPA-DEC:40:1::"]
+    source_effective_date: "2026-09-11"
+    title: "유출등의 보호위원회 등 신고"
+    requirement_text: "개인정보처리자는 1천명 이상의 정보주체에 관한 개인정보가 유출등이 된 경우, 민감정보 또는 고유식별정보가 유출등이 된 경우, 또는 외부로부터의 불법적인 접근에 의해 유출등이 된 경우에는 72시간 이내에 서면등의 방법으로 보호위원회 또는 전문기관에 신고하여야 한다."
+    check_point: "지침에 신고 대상(1천명 이상, 민감정보ㆍ고유식별정보, 불법적 접근)과 72시간 이내 보호위원회(또는 전문기관) 신고가 명시되어 있는가."
+    category: "유출 대응"
+    applies_to: "모든 개인정보처리자"
+    reviewed: true
